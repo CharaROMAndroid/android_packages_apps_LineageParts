@@ -85,16 +85,18 @@ public class ProfilesSettings extends SettingsPreferenceFragment
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = super.onCreateView(inflater, container, savedInstanceState);
-        FrameLayout frameLayout = new FrameLayout(requireActivity());
-        frameLayout.addView(view);
-        return frameLayout;
+        View root = inflater.inflate(R.layout.profiles_settings, container, false);
+        FrameLayout profileList = root.findViewById(R.id.profile_list_container);
+        profileList.addView(view);
+        return root;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         View v = LayoutInflater.from(requireActivity())
-                .inflate(R.layout.empty_textview, (ViewGroup) view, true);
+                .inflate(R.layout.empty_textview,
+                        view.findViewById(R.id.profile_list_container), true);
 
         TextView emptyTextView = v.findViewById(R.id.empty);
         setEmptyView(emptyTextView);

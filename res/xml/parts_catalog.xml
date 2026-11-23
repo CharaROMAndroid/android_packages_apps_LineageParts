@@ -51,6 +51,7 @@
 
     <part android:key="profiles_settings"
           android:title="@string/profiles_settings_title"
+          android:summary="@string/profiles_settings_summary"
           android:fragment="org.lineageos.lineageparts.profiles.ProfilesSettings"
           lineage:xmlRes="@xml/profiles_settings" />
 

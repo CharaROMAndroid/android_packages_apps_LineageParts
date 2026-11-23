@@ -328,6 +328,8 @@
     <!-- Profiles settings  -->
     <string name="profiles_settings_title">System profiles</string>
     <string name="profiles_settings_enable_title">Enable profiles</string>
+    <string name="profiles_settings_summary">Change sound, connectivity and lock screen settings together</string>
+    <string name="profiles_settings_description">Profiles change sound, notification, connectivity and lock screen settings together. Switch manually, on Wi-Fi or Bluetooth connection changes, or by tapping an NFC tag.</string>
     <string name="profiles_create_new">Create new profile</string>
     <string name="profile_settings_title">Profile</string>
     <string name="profile_empty_list_profiles_off">To configure and use system profiles, turn profiles on.</string>
