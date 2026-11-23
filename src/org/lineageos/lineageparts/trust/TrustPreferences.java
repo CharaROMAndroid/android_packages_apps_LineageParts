@@ -16,7 +16,6 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreferenceCompat;
 
-import lineageos.preference.LineageGlobalSettingListPreference;
 import lineageos.providers.LineageSettings;
 import lineageos.trust.TrustInterface;
 
@@ -30,7 +29,6 @@ public class TrustPreferences extends SettingsPreferenceFragment {
     private Preference mSecurityPatchesPref;
     private Preference mEncryptionPref;
     private PreferenceCategory mToolsCategory;
-    private LineageGlobalSettingListPreference mUsbRestrictorPref;
     private ListPreference mSmsLimitPref;
 
     private SwitchPreferenceCompat mWarnSELinuxPref;
@@ -50,7 +48,6 @@ public class TrustPreferences extends SettingsPreferenceFragment {
         mSecurityPatchesPref = findPreference("trust_security_patch");
         mEncryptionPref = findPreference("trust_encryption");
         mToolsCategory = findPreference("trust_category_tools");
-        mUsbRestrictorPref = mToolsCategory.findPreference("trust_restrict_usb");
         mSmsLimitPref = mToolsCategory.findPreference("sms_security_check_limit");
 
         PreferenceCategory warnScreen = findPreference("trust_category_warnings");
@@ -102,9 +99,6 @@ public class TrustPreferences extends SettingsPreferenceFragment {
             mToolsCategory.removePreference(mSmsLimitPref);
         }
 
-        if (!mInterface.hasUsbRestrictor()) {
-            mToolsCategory.removePreference(mUsbRestrictorPref);
-        }
     }
 
     private void setupSELinux(int level) {
