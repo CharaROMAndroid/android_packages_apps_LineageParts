@@ -466,7 +466,7 @@
     <string name="wired_charging_sounds_title">Wired charging</string>
     <string name="wireless_charging_sounds_title">Wireless charging</string>
     <string name="touchscreen_gesture_settings_title">Touchscreen gestures</string>
-    <string name="touchscreen_gesture_settings_summary">Perform various touchscreen gestures for quick actions</string>
+    <string name="touchscreen_gesture_settings_summary">Assign touchscreen gestures to the flashlight, camera, music controls, and more</string>
     <string name="touchscreen_gestures_haptic_feedback_title">Haptic feedback</string>
     <string name="touchscreen_gestures_haptic_feedback_summary">Vibrate when a touchscreen gesture is detected</string>
     <string name="touchscreen_gesture_two_fingers_down_swipe_title">Swipe down with two fingers</string>

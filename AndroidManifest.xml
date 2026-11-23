@@ -262,7 +262,7 @@
                 android:value="com.android.settings.category.ia.gestures" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-256" />
+                android:value="80" />
             <meta-data
                 android:name="com.android.settings.profile"
                 android:value="primary_profile_only" />
