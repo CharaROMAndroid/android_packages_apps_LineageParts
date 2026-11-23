@@ -7,14 +7,11 @@ package org.lineageos.lineageparts.health;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.TextView;
 
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settingslib.widget.SliderPreference;
 
-import com.google.android.material.slider.LabelFormatter;
 import com.google.android.material.slider.Slider;
 
 import lineageos.health.HealthInterface;
@@ -23,38 +20,28 @@ import org.lineageos.lineageparts.R;
 
 public class ChargingLimitPreference extends SliderPreference
         implements Slider.OnSliderTouchListener {
-    private static final String TAG = ChargingLimitPreference.class.getSimpleName();
-
-    private Slider mSlider;
-
-    private TextView mChargingLimitValue;
-
     private final HealthInterface mHealthInterface;
 
     public ChargingLimitPreference(final Context context, final AttributeSet attrs) {
         super(context, attrs);
 
         mHealthInterface = HealthInterface.getInstance(context);
+
+        // HealthInterface owns persistence; keep the base preference's presentation state
+        // in sync instead of configuring its Slider independently after each bind.
+        setPersistent(false);
+        setMin(70);
+        setMax(100);
+        setSliderIncrement(1);
+        setTickVisible(false);
+        setShowSliderValue(true);
+        setExtraTouchListener(this);
     }
 
     @Override
     public void onBindViewHolder(final PreferenceViewHolder holder) {
+        setValue(getSetting());
         super.onBindViewHolder(holder);
-
-        mChargingLimitValue = (TextView) holder.findViewById(android.R.id.summary);
-        mChargingLimitValue.setVisibility(View.VISIBLE);
-
-        mSlider = (Slider) holder.findViewById(R.id.slider);
-        mSlider.addOnSliderTouchListener(this);
-        mSlider.setLabelBehavior(LabelFormatter.LABEL_FLOATING);
-        mSlider.setStepSize(1);
-        mSlider.setTickVisible(false);
-        mSlider.setValueFrom(70);
-        mSlider.setValueTo(100);
-
-        int currLimit = getSetting();
-        mSlider.setValue(currLimit);
-        updateValue(currLimit);
     }
 
     @Override
@@ -66,14 +53,13 @@ public class ChargingLimitPreference extends SliderPreference
         final int newLimit = (int) slider.getValue();
 
         setSetting(newLimit);
-        updateValue(newLimit);
+        setValue(newLimit);
     }
 
+    @Override
     public void setValue(final int value) {
-        if (mSlider != null) {
-            mSlider.setValue(value);
-        }
-        updateValue(value);
+        super.setValue(value);
+        updateValue(getValue());
     }
 
     protected int getSetting() {
@@ -85,9 +71,8 @@ public class ChargingLimitPreference extends SliderPreference
     }
 
     private void updateValue(final int value) {
-        if (value > 0 && mChargingLimitValue != null) {
-            mChargingLimitValue.setText(
-                    getContext().getString(R.string.charging_control_limit_summary, value));
+        if (value > 0) {
+            setSummary(getContext().getString(R.string.charging_control_limit_summary, value));
         }
     }
 }
